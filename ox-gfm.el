@@ -60,7 +60,8 @@
   :options-alist
   '((:tags "TAGS" nil nil split)
     (:last-modified "LAST-MODIFIED" nil nil)
-    (:og-description "OG-DESCRIPTION" nil nil))
+    (:og-description "OG-DESCRIPTION" nil nil)
+    (:tended "TENDED" nil nil))
   :translate-alist '((inner-template . org-gfm-inner-template)
                      (template . org-gfm-template)
                      (paragraph . org-gfm-paragraph)
@@ -281,11 +282,12 @@ Returns nil if no fields have values."
                                            (:date           #'car)
                                            (:tags           (lambda (x) (mapconcat #'identity x " ")))
                                            (:last-modified  #'identity)
-                                           (:og-description #'identity))))
+                                           (:og-description #'identity)
+                                           (:tended         #'identity))))
                           (format "%s: %s"
                                   (string-trim (pp-to-string f) ":" "\n")
                                   (funcall val field))))
-                      '(:title :date :last-modified :tags :og-description))))
+                      '(:title :date :last-modified :tags :og-description :tended))))
     (concat "---\n" (mapconcat #'identity lines "\n") "\n---\n\n")))
 
 ;;;; Template
