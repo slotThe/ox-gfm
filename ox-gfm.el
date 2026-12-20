@@ -61,6 +61,8 @@
   '((:tags "TAGS" nil nil split)
     (:last-modified "LAST-MODIFIED" nil nil)
     (:og-description "OG-DESCRIPTION" nil nil)
+    (:atom-id "ATOM-ID" nil nil)
+    (:pub "PUB" nil nil)
     (:tended "TENDED" nil nil))
   :translate-alist '((inner-template . org-gfm-inner-template)
                      (template . org-gfm-template)
@@ -283,11 +285,13 @@ Returns nil if no fields have values."
                                            (:tags           (lambda (x) (mapconcat #'identity x " ")))
                                            (:last-modified  #'identity)
                                            (:og-description #'identity)
-                                           (:tended         #'identity))))
+                                           (:tended         #'identity)
+                                           (:atom-id        #'identity)
+                                           (:pub            #'identity))))
                           (format "%s: %s"
                                   (string-trim (pp-to-string f) ":" "\n")
                                   (funcall val field))))
-                      '(:title :date :last-modified :tags :og-description :tended))))
+                      '(:title :date :last-modified :tags :og-description :tended :atom-id :pub))))
     (concat "---\n" (mapconcat #'identity lines "\n") "\n---\n\n")))
 
 ;;;; Template
